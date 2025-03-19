@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles for body */
+html, body {
+  @apply transition-colors duration-500;
+}
+
+/* Light Theme */
+.light {
+  @apply bg-white text-black;
+}
+
+/* Dark Theme */
+.dark {
+  @apply bg-gray-900 text-white;
+}
+
+/* Elegant Theme */
+/* Elegant Theme */
+.elegant {
+  @apply bg-gradient-to-br from-purple-700 via-fuchsia-800 to-indigo-900 text-white;
+}
+
+
+/* Theme-based utility classes */
+.bg-theme {
+  @apply bg-white text-black;
+}
+
+.dark .bg-theme {
+  @apply bg-gray-900 text-white;
+}
+
+.elegant .bg-theme {
+  @apply bg-indigo-950 text-gray-200;
+}
+
+.text-theme {
+  @apply text-black;
+}
+
+.dark .text-theme {
+  @apply text-white;
+}
+
+.elegant .text-theme {
+  @apply text-gray-200;
+}
+
+.border-theme {
+  @apply border-black;
+}
+
+.dark .border-theme {
+  @apply border-white;
+}
+
+.elegant .border-theme {
+  @apply border-gray-200;
+}
