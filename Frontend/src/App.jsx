@@ -5,7 +5,7 @@ import About from './Components/About';
 import Projects from './Components/Projects';
 import Contact from './Components/Contact';
 import Footer from './Components/Footer';
-import Experience from './components/Experience';
+import Experience from './Components/Experience';
 import CustomCursor from './Components/CustomCursor';
 import Skills from './Components/Skills';
 import { ThemeProvider } from './Context/ThemeContext';

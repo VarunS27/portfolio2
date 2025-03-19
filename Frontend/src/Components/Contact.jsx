@@ -34,44 +34,40 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    // Debounce: prevent multiple clicks
+  
     if (isSubmitting) return;
-
+  
     setIsSubmitting(true);
-
+  
     try {
-      // Dummy timeout to simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-
-      // TODO: Replace the below fetch with your backend API endpoint
-      /*
-      await fetch('/api/contact', {
+      const response = await fetch('https://varun-27-api.onrender.com/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
       });
-      */
-
-      // If success:
+  
+      if (!response.ok) {
+        throw new Error('Something went wrong while submitting the form');
+      }
+  
+      // Success:
       setIsOpen(false);
       setShowThankYou(true);
-
-      // Reset form data
+  
       setFormData({ name: '', email: '', message: '' });
-
-      // Auto close thank you modal after a delay (optional)
+  
       setTimeout(() => {
         setShowThankYou(false);
       }, 4000);
-
+  
     } catch (error) {
       console.error('Error submitting form:', error);
+      alert('Failed to send message. Please try again later!');
     } finally {
       setIsSubmitting(false);
     }
   };
-
+  
   return (
     <section
       id="contact"
