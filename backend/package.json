@@ -18,6 +18,9 @@
   "homepage": "https://github.com/VarunS27/varun_27#readme",
   "description": "",
   "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
     "varun_27": "file:"
   }
 }
