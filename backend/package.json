@@ -1,0 +1,23 @@
+{
+  "name": "varun_27",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VarunS27/varun_27.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/VarunS27/varun_27/issues"
+  },
+  "homepage": "https://github.com/VarunS27/varun_27#readme",
+  "description": "",
+  "dependencies": {
+    "varun_27": "file:"
+  }
+}
