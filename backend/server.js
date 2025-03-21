@@ -18,5 +18,7 @@ connectDB();
 // Routes
 app.use('/api/contact', require('./Routes/Contact'));  // ✅ Contact routes
 app.use('/api/messages', require('./Routes/Messages')); // ✅ Messages routes
+app.use('/api/analytics', require('./Routes/Analytics'));
+
 
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
