@@ -8,7 +8,7 @@ const MessagesTable = () => {
   const BASE_URL = import.meta.env.VITE_API_URL || 'https://varun-27-api.onrender.com/api/messages';
 
   useEffect(() => {
-    axios.get(`${BASE_URL}/messages`)
+    axios.get(`${BASE_URL}`)
       .then(response => {
         setMessages(response.data);
         setLoading(false);
