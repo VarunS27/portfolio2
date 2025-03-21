@@ -23,5 +23,8 @@
     "express": "^4.21.2",
     "mongoose": "^8.12.1",
     "varun_27": "file:"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
   }
 }

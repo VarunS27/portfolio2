@@ -6,7 +6,7 @@ const connectDB = require('./Config/db');
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 
 // Middlewares
 app.use(cors());
@@ -16,6 +16,7 @@ app.use(express.json());
 connectDB();
 
 // Routes
-app.use('/api/contact', require('./Routes/Contact'));
+app.use('/api/contact', require('./Routes/Contact'));  // ✅ Contact routes
+app.use('/api/messages', require('./Routes/Messages')); // ✅ Messages routes
 
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

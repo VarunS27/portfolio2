@@ -18,7 +18,7 @@ const projects = [
     id: 3,
     title: "Car Price Prediction Website",
     desc: "A car price prediction website that predicts prices from first to third owner.",
-    link: "https://patil-landing.netlify.app/"
+    link: "https://car-price-prediction-ez6t.onrender.com//"
   },
   {
     id: 4,
