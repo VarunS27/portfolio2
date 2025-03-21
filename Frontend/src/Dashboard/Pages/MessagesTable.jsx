@@ -5,7 +5,7 @@ const MessagesTable = () => {
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const BASE_URL = import.meta.env.VITE_API_URL || 'https://varun-27-api.onrender.com';
+  const BASE_URL = import.meta.env.VITE_API_URL || 'https://varun-27-api.onrender.com/api/messages';
 
   useEffect(() => {
     axios.get(`${BASE_URL}/messages`)
