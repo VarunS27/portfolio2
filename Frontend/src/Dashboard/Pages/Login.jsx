@@ -13,14 +13,14 @@ const Login = () => {
 
     // Replace this with your actual API call
     if (email === 'admin@demo.com' && password === 'password') {
-      const fakeToken = '123456789'; // you would get this from your backend
+      const fakeToken = '123456789';
       login(fakeToken);
+      console.log('Login successful! Navigating to dashboard...');
       navigate('/dashboard');
     } else {
       alert('Invalid credentials');
     }
-  };
-
+  }
   return (
     <div className="flex items-center justify-center h-screen">
       <form onSubmit={handleSubmit} className="bg-white p-8 rounded shadow-md w-80">

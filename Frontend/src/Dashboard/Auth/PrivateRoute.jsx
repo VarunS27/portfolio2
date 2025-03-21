@@ -2,14 +2,15 @@ import { Navigate } from 'react-router-dom';
 import { useAuth } from '../../Context/AuthContext';
 
 const PrivateRoute = ({ children }) => {
-  const { currentUser } = useAuth();
+  const { isAuthenticated } = useAuth(); // ✅ Use this instead of currentUser
 
-  if (!currentUser) {
+  if (!isAuthenticated) {
+    console.log('Not authenticated, redirecting...');
     return <Navigate to="/login" replace />;
   }
 
+  console.log('Authenticated, rendering child routes');
   return children;
 };
 
 export default PrivateRoute;
-
