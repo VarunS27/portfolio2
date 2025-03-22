@@ -12,7 +12,7 @@ const Login = () => {
     e.preventDefault();
 
     // TEMP: Replace with real API call (next section explains this)
-    if (email === 'admin@demo.com' && password === 'password') {
+    if (email === 'admin@demo.com' && password === 'p@ssword!!') {
       const fakeToken = '123456789';
       login(fakeToken);
       console.log('Login successful! Navigating to dashboard...');

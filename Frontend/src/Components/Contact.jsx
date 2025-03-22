@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // Modal animation variants
@@ -43,23 +44,17 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('https://varun-27-api.onrender.com/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
+      const response = await axios.post('https://varun-27-api.onrender.com/api/contact', formData);
 
-      if (!response.ok) {
+      if (response.status === 200) {
+        setIsModalOpen(false);
+        setIsThankYouVisible(true);
+        setFormData({ name: '', email: '', message: '' });
+
+        setTimeout(() => setIsThankYouVisible(false), 4000);
+      } else {
         throw new Error('Submission failed');
       }
-
-      // Show Thank You modal and reset
-      setIsModalOpen(false);
-      setIsThankYouVisible(true);
-      setFormData({ name: '', email: '', message: '' });
-
-      // Auto-close thank you after 4 sec
-      setTimeout(() => setIsThankYouVisible(false), 4000);
 
     } catch (error) {
       console.error('Error submitting form:', error);
@@ -72,7 +67,7 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="bg-theme text-theme transition-colors duration-500 relative w-full py-20 px-6 flex flex-col items-center justify-center cursor-none"
+      className="bg-theme text-theme transition-colors duration-500 relative w-full py-20 px-6 flex flex-col items-center justify-center"
     >
       {/* Section Heading */}
       <h2 className="text-4xl font-bold text-theme text-center mb-12">

@@ -56,27 +56,31 @@ const MessagesTable = () => {
     fetchMessages();
   }, []);
 
-  // Handle delete
-  const handleDelete = async (id) => {
-    const confirmDelete = window.confirm('Are you sure you want to delete this message?');
-    if (!confirmDelete) return;
+ // Handle delete
+const handleDelete = async (id) => {
+  const confirmDelete = window.confirm('Are you sure you want to delete this message?');
+  if (!confirmDelete) return;
 
-    setDeletingId(id);
-    try {
-      const res = await axios.delete(`${BASE_URL}/${id}`);
-      if (res.status === 200) {
-        setMessages((prevMessages) => prevMessages.filter((msg) => msg._id !== id));
-        toast.success('Message deleted!');
-      } else {
-        toast.error('Delete failed. Try again.');
-      }
-    } catch (err) {
-      console.error('Error deleting message:', err);
-      toast.error('Failed to delete message.');
-    } finally {
-      setDeletingId(null);
+  setDeletingId(id);
+  try {
+    console.log(`Deleting from: ${BASE_URL}/${id}`);
+
+    const res = await axios.delete(`${BASE_URL}/${id}`);
+
+    if (res.status === 200) {
+      setMessages((prevMessages) => prevMessages.filter((msg) => msg._id !== id));
+      toast.success('Message deleted!');
+    } else {
+      toast.error('Delete failed. Try again.');
     }
-  };
+  } catch (err) {
+    console.error('Error deleting message:', err);
+    toast.error('Failed to delete message.');
+  } finally {
+    setDeletingId(null);
+  }
+};
+
 
   return (
     <>
