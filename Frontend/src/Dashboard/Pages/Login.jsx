@@ -11,7 +11,7 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Replace this with your actual API call
+    // TEMP: Replace with real API call (next section explains this)
     if (email === 'admin@demo.com' && password === 'password') {
       const fakeToken = '123456789';
       login(fakeToken);
@@ -20,30 +20,48 @@ const Login = () => {
     } else {
       alert('Invalid credentials');
     }
-  }
+  };
+
   return (
-    <div className="flex items-center justify-center h-screen">
-      <form onSubmit={handleSubmit} className="bg-white p-8 rounded shadow-md w-80">
-        <h2 className="text-2xl font-bold mb-4">Login</h2>
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="border mb-4 w-full p-2 rounded"
-          required
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="border mb-4 w-full p-2 rounded"
-          required
-        />
-        <button type="submit" className="bg-blue-500 text-white px-4 py-2 rounded w-full">
+    <div className="flex items-center justify-center h-screen bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100">
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white p-10 rounded-3xl shadow-2xl w-96 transform transition-transform duration-300 hover:scale-105"
+      >
+        <h2 className="text-3xl font-extrabold mb-6 text-center text-gray-800">Welcome Back</h2>
+
+        <div className="mb-5">
+          <label className="block text-gray-600 mb-2">Email</label>
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
+            required
+          />
+        </div>
+
+        <div className="mb-6">
+          <label className="block text-gray-600 mb-2">Password</label>
+          <input
+            type="password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          className="w-full bg-blue-500 text-white py-3 rounded-lg font-semibold hover:bg-blue-600 transition duration-300"
+        >
           Login
         </button>
+
+    
       </form>
     </div>
   );

@@ -24,6 +24,7 @@ const Hero = () => {
       {/* Left Side: Text Content */}
       <div className="flex-1 w-full md:w-1/2 z-10 text-center md:text-left">
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 dark:text-white leading-tight text-theme">
+          Hey! Good Day <br /> Varun Shah 
         </h1>
 
         {/* Typewriter effect */}
