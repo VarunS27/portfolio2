@@ -5,7 +5,6 @@ const router = express.Router();
 router.post('/contact', (req, res) => {
   const { name, email, message } = req.body;
 
-  // Do something with the data (save to DB, send email, etc.)
   console.log('Contact Form Data:', name, email, message);
 
   res.status(200).json({ message: 'Message received!' });
@@ -17,4 +16,3 @@ router.get('/contact', (req, res) => {
 });
 
 module.exports = router;
-
