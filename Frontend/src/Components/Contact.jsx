@@ -44,7 +44,7 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await axios.post('https://varun-27-api.onrender.com/api/contact', formData);
+      const response = await axios.post('https://varun-27-api.onrender.com/api/contact/contact', formData);
 
       if (response.status === 200) {
         setIsModalOpen(false);
