@@ -3,18 +3,20 @@ const mongoose = require('mongoose');
 const messageSchema = new mongoose.Schema({
   name: {
     type: String,
-    required: [true, 'Please enter your name'],
+    required: true,
   },
   email: {
     type: String,
-    required: [true, 'Please enter your email'],
+    required: true,
   },
   message: {
     type: String,
-    required: [true, 'Please enter your message'],
+    required: true,
   },
-}, {
-  timestamps: true
+  createdAt: {
+    type: Date,
+    default: Date.now,
+  },
 });
 
 module.exports = mongoose.model('Message', messageSchema);
