@@ -1,13 +1,31 @@
 const express = require('express');
 const router = express.Router();
 
+// Import the Contact model (make sure the path is correct)
+const Contact = require('../Models/Contact');
+
 // POST route for form submission
-router.post('/contact', (req, res) => {
+router.post('/contact', async (req, res) => {
   const { name, email, message } = req.body;
 
-  console.log('Contact Form Data:', name, email, message);
+  try {
+    // Create a new Contact instance
+    const newContact = new Contact({
+      name,
+      email,
+      message
+    });
 
-  res.status(200).json({ message: 'Message received!' });
+    // Save the contact message to MongoDB
+    await newContact.save();
+
+    console.log('Contact Form Data saved:', newContact);
+
+    res.status(201).json({ message: 'Message received and saved!' });
+  } catch (error) {
+    console.error('Error saving contact message:', error);
+    res.status(500).json({ error: 'Server error. Could not save message.' });
+  }
 });
 
 // Optional: GET route for testing
