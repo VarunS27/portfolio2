@@ -38,31 +38,29 @@ const Contact = () => {
   // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    if (isSubmitting) return;
-
     setIsSubmitting(true);
-
+  
     try {
       const response = await axios.post('https://varun-27-api.onrender.com/api/contact/contact', formData);
-
-      if (response.status === 200) {
+      console.log('Response:', response.data);
+  
+      if (response.status === 200 || response.status === 201) {
         setIsModalOpen(false);
         setIsThankYouVisible(true);
         setFormData({ name: '', email: '', message: '' });
-
+  
         setTimeout(() => setIsThankYouVisible(false), 4000);
       } else {
-        throw new Error('Submission failed');
+        throw new Error(`Unexpected status: ${response.status}`);
       }
-
     } catch (error) {
-      console.error('Error submitting form:', error);
-      alert('Failed to send message. Please try again later!');
+      console.error('Error submitting form:', error.response ? error.response.data : error.message);
+      alert('Failed to send message. Please check console.');
     } finally {
       setIsSubmitting(false);
     }
   };
+  
 
   return (
     <section

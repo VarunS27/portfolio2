@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 
-const Message = require('../Models/Message');
+const Message = require('../Models/Contact');
 
 // ✅ GET all messages
 router.get('/', async (req, res) => {

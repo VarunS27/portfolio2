@@ -37,7 +37,7 @@ const MessagesTable = () => {
   const [deletingId, setDeletingId] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const BASE_URL = import.meta.env.VITE_API_URL || 'https://varun-27-api.onrender.com/api/messages';
+  const BASE_URL = import.meta.env.VITE_API_URL || 'https://varun-27-api.onrender.com/api/contact/contact';
 
   // Fetch messages
   useEffect(() => {
