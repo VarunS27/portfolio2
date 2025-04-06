@@ -5,7 +5,7 @@ import { NavLink } from 'react-router-dom';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
-// Reusable Components
+// Reusable components
 const TableHeader = ({ children }) => (
   <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">{children}</th>
 );
@@ -37,14 +37,22 @@ const MessagesTable = () => {
   const [deletingId, setDeletingId] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const BASE_URL = import.meta.env.VITE_API_URL || 'https://varun-27-api.onrender.com/api/contact/contact';
+  const BASE_URL =
+    import.meta.env.VITE_API_URL || 'https://varun-27-api.onrender.com/api/contact/contact';
 
   // Fetch messages
   useEffect(() => {
     const fetchMessages = async () => {
       try {
         const res = await axios.get(BASE_URL);
-        setMessages(res.data);
+        const data = res?.data;
+
+        if (Array.isArray(data)) {
+          setMessages(data);
+        } else {
+          toast.error('Unexpected response format from API.');
+          console.error('Expected array, got:', data);
+        }
       } catch (err) {
         console.error('Error fetching messages:', err);
         toast.error('Failed to load messages.');
@@ -56,36 +64,32 @@ const MessagesTable = () => {
     fetchMessages();
   }, []);
 
- // Handle delete
-const handleDelete = async (id) => {
-  const confirmDelete = window.confirm('Are you sure you want to delete this message?');
-  if (!confirmDelete) return;
+  // Delete handler
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm('Are you sure you want to delete this message?');
+    if (!confirmDelete) return;
 
-  setDeletingId(id);
-  try {
-    console.log(`Deleting from: ${BASE_URL}/${id}`);
+    setDeletingId(id);
 
-    const res = await axios.delete(`${BASE_URL}/${id}`);
-
-    if (res.status === 200) {
-      setMessages((prevMessages) => prevMessages.filter((msg) => msg._id !== id));
-      toast.success('Message deleted!');
-    } else {
-      toast.error('Delete failed. Try again.');
+    try {
+      const res = await axios.delete(`${BASE_URL}/${id}`);
+      if (res.status === 200) {
+        setMessages((prev) => prev.filter((msg) => msg._id !== id));
+        toast.success('Message deleted!');
+      } else {
+        toast.error('Delete failed. Try again.');
+      }
+    } catch (err) {
+      console.error('Error deleting message:', err);
+      toast.error('Failed to delete message.');
+    } finally {
+      setDeletingId(null);
     }
-  } catch (err) {
-    console.error('Error deleting message:', err);
-    toast.error('Failed to delete message.');
-  } finally {
-    setDeletingId(null);
-  }
-};
-
+  };
 
   return (
     <>
       <ToastContainer position="top-right" autoClose={3000} />
-
       <div className="min-h-screen flex flex-col bg-gray-50">
         {/* Navbar */}
         <nav className="bg-white border-b shadow-sm sticky top-0 z-50 flex items-center justify-between px-6 py-4">
@@ -95,12 +99,15 @@ const handleDelete = async (id) => {
             <MenuLink to="/dashboard/analytics" label="Analytics" icon={<BarChart2 size={20} />} />
             <MenuLink to="/dashboard/messages" label="Messages" icon={<Mail size={20} />} />
           </div>
-          <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden text-gray-700 hover:text-indigo-600">
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="md:hidden text-gray-700 hover:text-indigo-600"
+          >
             <Menu size={24} />
           </button>
         </nav>
 
-        {/* Mobile Menu */}
+        {/* Mobile menu */}
         {menuOpen && (
           <div className="bg-white md:hidden px-4 py-2 border-b space-y-2">
             <MenuLink to="/dashboard" label="Home" icon={<Home size={20} />} onClick={() => setMenuOpen(false)} />
@@ -109,7 +116,7 @@ const handleDelete = async (id) => {
           </div>
         )}
 
-        {/* Page Title */}
+        {/* Title */}
         <div className="text-center mt-10 mb-6">
           <h2 className="text-3xl font-semibold text-gray-800">Enquiries</h2>
         </div>
@@ -121,9 +128,7 @@ const handleDelete = async (id) => {
           </div>
         ) : (
           <div className="mx-auto w-full max-w-6xl px-4 overflow-x-auto">
-            {messages.length === 0 ? (
-              <div className="text-center text-gray-500 py-20">No enquiries found.</div>
-            ) : (
+            {Array.isArray(messages) && messages.length > 0 ? (
               <table className="min-w-full bg-white rounded-lg shadow-sm border border-gray-200">
                 <thead className="bg-indigo-50">
                   <tr>
@@ -141,7 +146,7 @@ const handleDelete = async (id) => {
                         index % 2 === 0 ? 'bg-white' : 'bg-gray-50'
                       }`}
                     >
-                      <TableData className="font-medium">{msg.name}</TableData>
+                      <TableData>{msg.name}</TableData>
                       <TableData>
                         <span className="text-indigo-600">{msg.email}</span>
                       </TableData>
@@ -171,6 +176,8 @@ const handleDelete = async (id) => {
                   ))}
                 </tbody>
               </table>
+            ) : (
+              <div className="text-center text-gray-500 py-20">No enquiries found.</div>
             )}
           </div>
         )}
