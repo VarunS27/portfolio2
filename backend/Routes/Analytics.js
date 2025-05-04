@@ -1,11 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const Analytics = require('../Models/Analytics'); // Assuming you have a model
+const Analytics = require('../Models/Analytics');
 
-// GET all analytics data
+// GET all analytics data sorted by date
 router.get('/', async (req, res) => {
   try {
-    const data = await Analytics.find().sort({ _id: 1 }); // Sorted by date ascending
+    const data = await Analytics.find().sort({ date: 1 }); // sort by actual date
     res.json(data);
   } catch (error) {
     console.error('Error fetching analytics data:', error);
