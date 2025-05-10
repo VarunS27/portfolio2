@@ -22,9 +22,9 @@ const projects = [
   },
   {
     id: 4,
-    title: "Calculator",
-    desc: "A simple calculator built using Js.",
-    link: "https://code-calcy.netlify.app/"
+    title: "Resi-Guide",
+    desc: "A Premium Website Beautifully crafted for Real Estate Agents.",
+    link: "https://resi-guide.netlify.app/"
   },
 ];
 
