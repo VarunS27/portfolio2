@@ -9,7 +9,7 @@ import {
 
 const experiences = [
   {
-    role: "Freelancer - Web Developer",
+    role: "Intern - Full-Stack Web Developer",
     company: "Vitrag Estates Agency",
     duration: "Dec 2024 - Jan 2025",
     icon: <FaLaptopCode size={24} />,
