@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs, FaGitAlt, FaFigma } from 'react-icons/fa';
-import { SiTailwindcss, SiMongodb, SiMysql, SiFirebase } from 'react-icons/si';
+import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs, FaGitAlt, FaGithub, FaFigma, FaNode, FaBootstrap, FaPhp } from 'react-icons/fa';
+import { SiTailwindcss, SiMongodb, SiMysql, SiFirebase, SiPostgresql } from 'react-icons/si';
 
 const themes = {
   light: {
@@ -56,9 +56,15 @@ const Skills = ({ theme = 'light' }) => {
           { Icon: FaCss3Alt, label: 'CSS3', color: 'text-blue-500' },
           { Icon: FaJs, label: 'JavaScript', color: 'text-yellow-400' },
           { Icon: FaReact, label: 'ReactJS', color: 'text-cyan-500' },     
+          { Icon: FaNode, label: 'Node', color: 'text-green-500' },     
           { Icon: SiMysql, label: 'MySQL', color: 'text-blue-600' },
+          { Icon: FaPhp, label: 'PHP', color: 'text-purple-600' },
+          { Icon: SiPostgresql, label: 'Postgre SQL', color: 'text-purple-600' },
           { Icon: SiTailwindcss, label: 'TailwindCSS', color: 'text-teal-400' },
+          { Icon: FaBootstrap, label: 'Bootstrap', color: 'text-purple-400' },
           { Icon: FaGitAlt, label: 'Git', color: 'text-orange-600' },
+          { Icon: FaGithub, label: 'GitHub', color: 'text-gray-700' },
+          { Icon: SiFirebase, label: 'Firebase', color: 'text-yellow-500' },
           { Icon: FaFigma, label: 'Figma', color: 'text-purple-500' },
         ].map(({ Icon, label, color }, index) => (
           <motion.div
