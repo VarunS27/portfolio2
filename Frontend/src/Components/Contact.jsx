@@ -65,10 +65,10 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="bg-theme text-theme transition-colors duration-500 relative w-full py-20 px-6 flex flex-col items-center justify-center"
+      className=" transition-colors duration-500 relative w-full py-20 px-6 flex flex-col items-center justify-center"
     >
       {/* Section Heading */}
-      <h2 className="text-4xl font-bold text-theme text-center mb-12">
+      <h2 className="text-4xl font-bold text-center mb-12">
         Contact Me
       </h2>
 

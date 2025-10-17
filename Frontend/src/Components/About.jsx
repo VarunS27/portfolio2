@@ -6,7 +6,7 @@ const About = () => {
   return (
     <section
       id="about"
-      className="relative w-full bg-gray-950 py-8 px-4 flex justify-center items-center cursor-none bg-theme text-theme transition-colors duration-500"
+      className="relative w-full py-8 px-4 flex justify-center items-center cursor-none transition-colors duration-500"
     >
       <motion.div
         initial={{ opacity: 0, y: 40 }}
@@ -17,7 +17,7 @@ const About = () => {
       >
         {/* Left side - Text content */}
         <div className="flex-1 text-center md:text-left">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 text-theme">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             About Me
           </h2>
 

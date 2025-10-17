@@ -28,7 +28,7 @@ const Skills = ({ theme = 'light' }) => {
   const { bg, text, cardBg, cardText } = themes[theme];
 
   return (
-    <section id="skills" className={`cursor-none py-20 px-5 transition-all duration-500 ease-in-out ${bg} ${text} bg-theme text-theme transition-colors duration-500`}>
+    <section id="skills" className={`cursor-none py-20 px-5 transition-all duration-500 ease-in-out `}>
       
       {/* Heading */}
       <motion.h2

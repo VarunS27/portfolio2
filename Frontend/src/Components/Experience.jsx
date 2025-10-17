@@ -56,11 +56,7 @@ const Experience = ({ theme }) => {
   return (
     <section
       id="experience"
-      className={`relative w-full py-16 md:py-20 px-4 sm:px-8 flex flex-col items-center transition-all duration-500 ${
-        isDark
-          ? "bg-gray-950 text-white"
-          : "bg-gray-100 text-gray-900"
-      } bg-theme text-theme cursor-none`}
+      className={`relative w-full py-16 md:py-20 px-4 sm:px-8 flex flex-col items-center transition-all duration-500 cursor-none`}
     >
       <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-12 text-center">
         Experience

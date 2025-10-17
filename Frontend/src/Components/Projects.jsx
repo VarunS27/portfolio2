@@ -32,7 +32,7 @@ const Projects = () => {
   return (
     <section
       id="projects"
-      className="bg-theme text-theme relative w-full min-h-screen bg-gray-950 py-20 px-6 flex items-center justify-center cursor-none"
+      className="relative w-full min-h-screen py-20 px-6 flex items-center justify-center cursor-none"
     >
       <motion.div
         initial={{ opacity: 0, y: 40 }}
@@ -41,7 +41,7 @@ const Projects = () => {
         viewport={{ once: true }}
         className="max-w-5xl w-full cursor-none"
       >
-        <h2 className="text-4xl font-bold text-white mb-12 text-center cursor-none text-theme">
+        <h2 className="text-4xl font-bold text-white mb-12 text-center cursor-none">
           Projects
         </h2>
 
